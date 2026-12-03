@@ -1,0 +1,635 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Brew & Bean | Coffee Crafted With Love</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 85px;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #faf7f2;
+            color: #35251c;
+        }
+
+        /* NAVIGATION */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #fffdf9;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: #593b2c;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #493426;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #a66c43;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 27px;
+            color: #493426;
+            cursor: pointer;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 570px;
+            display: flex;
+            align-items: center;
+            padding: 80px 10%;
+            color: white;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(35, 22, 15, 0.88),
+                    rgba(35, 22, 15, 0.25)
+                ),
+                url("https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1800")
+                center/cover no-repeat;
+        }
+
+        .hero-content {
+            max-width: 620px;
+        }
+
+        .tagline {
+            color: #e4b98d;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(42px, 6vw, 68px);
+            line-height: 1.15;
+            margin-bottom: 22px;
+        }
+
+        .hero p {
+            color: #eee0d4;
+            font-size: 17px;
+            line-height: 1.8;
+            max-width: 480px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            margin-top: 30px;
+            background: #b47b50;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #895832;
+            transform: translateY(-3px);
+        }
+
+        /* GENERAL SECTION STYLING */
+
+        section {
+            padding: 85px 10%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading span {
+            color: #a66c43;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            margin-top: 12px;
+        }
+
+        .section-heading p {
+            color: #78695e;
+            margin-top: 12px;
+        }
+
+        /* MENU SECTION */
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            transition: 0.3s;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+        }
+
+        .menu-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .menu-info {
+            padding: 22px;
+        }
+
+        .menu-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .menu-info p {
+            color: #78695e;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .price {
+            display: block;
+            color: #a66c43;
+            font-size: 19px;
+            font-weight: 700;
+            margin-top: 15px;
+        }
+
+        /* ABOUT SECTION */
+
+        .about {
+            background: #efe6dc;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 55px;
+        }
+
+        .about-content img {
+            width: 100%;
+            height: 390px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .about-text span {
+            color: #a66c43;
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 3px;
+        }
+
+        .about-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 40px;
+            margin: 15px 0;
+        }
+
+        .about-text p {
+            color: #66564b;
+            line-height: 1.9;
+            margin-bottom: 15px;
+        }
+
+        /* CONTACT SECTION */
+
+        .contact {
+            text-align: center;
+        }
+
+        .contact p {
+            color: #78695e;
+            margin-top: 15px;
+            line-height: 1.8;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #35251c;
+            color: white;
+            padding: 35px 10%;
+            text-align: center;
+        }
+
+        footer h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+        }
+
+        footer p {
+            color: #d0bfb1;
+            margin-top: 12px;
+            font-size: 13px;
+        }
+
+        /* MOBILE RESPONSIVENESS */
+
+        @media (max-width: 768px) {
+
+            header {
+                padding: 18px 6%;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #fffdf9;
+                flex-direction: column;
+                align-items: center;
+                padding: 25px;
+                gap: 22px;
+                box-shadow: 0 8px 12px rgba(0,0,0,0.08);
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            .hero {
+                min-height: 520px;
+                padding: 65px 7%;
+            }
+
+            .hero h1 {
+                font-size: 43px;
+            }
+
+            section {
+                padding: 65px 7%;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .about-content img {
+                height: 280px;
+            }
+
+            .section-heading h2,
+            .about-text h2 {
+                font-size: 32px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header>
+
+        <div class="logo">BREW & BEAN.</div>
+
+        <button class="menu-toggle"
+                id="menuToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                aria-controls="navigation">
+            ☰
+        </button>
+
+        <nav id="navigation">
+            <a href="#home">Home</a>
+            <a href="#menu">Our Menu</a>
+            <a href="#about">About Us</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="tagline">
+                A LITTLE COFFEE, A LOT OF HAPPINESS
+            </div>
+
+            <h1>Your Daily Dose of Happiness.</h1>
+
+            <p>
+                Experience the magic of freshly brewed coffee,
+                handcrafted with passion and served with love.
+            </p>
+
+            <a href="#menu" class="btn">
+                Explore Our Menu →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- MENU SECTION -->
+
+    <section id="menu">
+
+        <div class="section-heading">
+
+            <span>OUR SPECIALTIES</span>
+
+            <h2>Made For Coffee Lovers</h2>
+
+            <p>
+                Discover your next favourite cup.
+            </p>
+
+        </div>
+
+
+        <div class="menu-grid">
+
+            <div class="menu-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=700"
+                    alt="Freshly brewed cappuccino">
+
+                <div class="menu-info">
+
+                    <h3>Classic Cappuccino</h3>
+
+                    <p>
+                        Rich espresso combined with
+                        creamy steamed milk.
+                    </p>
+
+                    <span class="price">₹149</span>
+
+                </div>
+
+            </div>
+
+
+            <div class="menu-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=700"
+                    alt="Iced coffee">
+
+                <div class="menu-info">
+
+                    <h3>Iced Latte</h3>
+
+                    <p>
+                        Smooth espresso served with
+                        chilled milk and ice.
+                    </p>
+
+                    <span class="price">₹169</span>
+
+                </div>
+
+            </div>
+
+
+            <div class="menu-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=700"
+                    alt="Fresh espresso coffee">
+
+                <div class="menu-info">
+
+                    <h3>Classic Espresso</h3>
+
+                    <p>
+                        A bold and rich coffee
+                        experience in every sip.
+                    </p>
+
+                    <span class="price">₹119</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+
+    <section class="about" id="about">
+
+        <div class="about-content">
+
+            <img
+                src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=900"
+                alt="Warm and welcoming coffee shop">
+
+            <div class="about-text">
+
+                <span>OUR STORY</span>
+
+                <h2>More Than Just Coffee.</h2>
+
+                <p>
+                    At Brew & Bean, we believe that every
+                    great day begins with a great cup of coffee.
+                </p>
+
+                <p>
+                    Our little coffee corner is built around
+                    good flavours, warm conversations and
+                    memorable moments.
+                </p>
+
+                <a href="#contact" class="btn">
+                    Get In Touch
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT SECTION -->
+
+    <section class="contact" id="contact">
+
+        <div class="section-heading">
+
+            <span>COME SAY HELLO</span>
+
+            <h2>We'd Love To See You.</h2>
+
+            <p>
+                Have a question or want to know more?
+                Get in touch with us.
+            </p>
+
+            <a href="mailto:hello@example.com" class="btn">
+                Email Us →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>BREW & BEAN.</h2>
+
+        <p>
+            Fresh Coffee. Fresh Mornings. Fresh Memories.
+        </p>
+
+        <p>
+            © 2026 Brew & Bean. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const menuToggle =
+            document.getElementById("menuToggle");
+
+        const navigation =
+            document.getElementById("navigation");
+
+        menuToggle.addEventListener("click", function () {
+
+            navigation.classList.toggle("active");
+
+            const isOpen =
+                navigation.classList.contains("active");
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                isOpen
+            );
+
+            menuToggle.textContent =
+                isOpen ? "✕" : "☰";
+
+        });
+
+
+        const navigationLinks =
+            navigation.querySelectorAll("a");
+
+        navigationLinks.forEach(function (link) {
+
+            link.addEventListener("click", function () {
+
+                navigation.classList.remove("active");
+
+                menuToggle.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+                menuToggle.textContent = "☰";
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
